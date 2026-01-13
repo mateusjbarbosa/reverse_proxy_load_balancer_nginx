@@ -1,9 +1,11 @@
 {
   "recommendations": [
+    "ahmadalli.vscode-nginx-conf",
     "editorconfig.editorconfig",
     "esbenp.prettier-vscode",
     "ms-azuretools.vscode-containers",
     "ms-azuretools.vscode-docker",
-    "redhat.vscode-yaml"
+    "redhat.vscode-yaml",
+    "william-voyek.vscode-nginx"
   ]
 }
