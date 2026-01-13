@@ -1,21 +1,25 @@
 services:
+  nginx:
+    image: nginx:1.29.4-alpine
+    ports:
+      - 80:80
   frontblue:
     build: ./services/front-blue
     ports:
-      - "8080:3000"
+      - 8080:3000
   frontgreen:
     build: ./services/front-green
     ports:
-      - "8081:3000"
+      - 8081:3000
   frontred01:
     build: ./services/front-red
     ports:
-      - "8082:3000"
+      - 8082:3000
   frontred02:
     build: ./services/front-red
     ports:
-      - "8083:3000"
+      - 8083:3000
   frontred03:
     build: ./services/front-red
     ports:
-      - "8084:3000"
+      - 8084:3000
