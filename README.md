@@ -28,56 +28,40 @@ Atua como um intermediário entre os clientes (internet) e os servidores de apli
 
 #### Arquitetura sem Proxy Reverso
 
-```mermaid
-architecture-beta
-  group server(server)[Servidor]
-
-  service blue(internet)[Azul] in server
-  service green(internet)[Verde] in server
-  service red01(internet)[Vermelho 01] in server
-  service red02(internet)[Vermelho 02] in server
-  service red03(internet)[Vermelho 03] in server
-
-  service internet(internet)[Internet]
-
-  junction internet_point
-  junction app_point
-
-  blue:L <-- R:app_point
-  green:L <-- L:app_point
-  red01:L <-- T:app_point
-  red02:L <-- B:app_point
-  red03:L <-- L:app_point
-
-  app_point:L -- R:internet
-```
+![Arquitetura sem Proxy Reservo](docs/without-reserve-proxy.png)
 
 #### Arquitetura com Proxy Reverso
 
-```mermaid
-architecture-beta
-  group server(server)[Servidor]
-
-  service blue(internet)[Azul] in server
-  service green(internet)[Verde] in server
-  service red01(internet)[Vermelho 01] in server
-  service red02(internet)[Vermelho 02] in server
-  service red03(internet)[Vermelho 03] in server
-  service reverse_proxy(internet)[Proxy Reverso] in server
-
-  service internet(internet)[Internet]
-
-  junction internet_point
-  junction app_point
-
-  blue:L <-- R:app_point
-  green:L <-- L:app_point
-  red01:L <-- T:app_point
-  red02:L <-- B:app_point
-  red03:L <-- L:app_point
-
-  app_point:L -- R:reverse_proxy
-  reverse_proxy:L -- L:internet
-```
+![Arquitetura com Proxy Reverso](docs/with-reverse-proxy.png)
 
 ### Load Balancer
+
+Enquanto o Proxy Reverso encaminha a requisição para o serviço correto, o Load Balancer decide para qual instância específica desse serviço a requisição deve ir.
+
+No caso da nossa Aplicação Vermelha, o NGINX utiliza algoritmos para distribuir as chamadas entre as três instâncias disponíveis. Isso garante que nenhuma máquina seja sobrecarregada e aumenta a disponibilidade do sistema: se uma instância falhar, as outras continuam atendendo.
+
+Na configuração de exemplo, coloquei um peso 3 na instância Vermelha 01, para simular que ela seria a que mais recebe carga e as outras duas ficam como auxiliares em momentos de pico.
+
+![Arquitetura com Load Balancer](docs/with-load-balancer.png)
+
+## Para executar o projeto
+
+1. Provisione o ambiente com [Docker Compose](https://docs.docker.com/compose/), caso não possua, basta seguir o processo de instalação descrito na documentação.
+
+```sh
+$ docker compose up # utilize a flag -d para otimir os logs e liberar o terminal, caso queira
+```
+
+Esse comando vai fazer o _build_ local dos serviços e provisionar os recursos.
+
+2. Acesse os _endpoints_ abaixo para abrir as aplicações:
+
+- http://blue.127.0.0.1.nip.io
+- http://green.127.0.0.1.nip.io
+- http://red.127.0.0.1.nip.io
+
+Note que a aplicação Vermelha vai trocar o Host a cada nova requisicão, enquanto a Azul e Verde se manterão no mesmo host.
+
+### Sobre o nip.io
+
+[nip.io](https://nip.io/) é um serviço simples para evitar ficarmos sobrescrevendo o arquivo `/etc/hosts` da máquina para testar domínios personalizados.
